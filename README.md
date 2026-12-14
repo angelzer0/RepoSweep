@@ -2,7 +2,7 @@
 
 Review a batch of personal GitHub repositories, then archive or delete them with a single typed confirmation. English and Spanish. No build step, dependencies or analytics in the HTML files.
 
-[Try the sandbox](https://reposweep.foamy-grape-5171.chatgpt.site) · [Download ZIP](https://github.com/angelzer0/RepoSweep/archive/refs/heads/main.zip)
+[Try the sandbox](https://angelzer0.github.io/RepoSweep/) · [Download ZIP](https://github.com/angelzer0/RepoSweep/archive/refs/heads/main.zip)
 
 ## Start with the sandbox
 

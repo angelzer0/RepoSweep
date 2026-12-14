@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>RepoSweep · Mis repositorios</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1014;color:#f5f6fa;font:16px/1.5 "Segoe UI",sans-serif;color-scheme:dark;--line:#2b3038;--green:#c1fa78;--soft:#a4aeba}
+main,header{width:min(1090px,92%);margin:auto}nav{border-bottom:1px solid var(--line);background:#12151a}header,.row,button,.tools,label,.name,.foot{display:flex;align-items:center;gap:12px}header{height:78px}b.brand{font-size:22px;letter-spacing:-.9px}svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.logo{width:34px;height:34px;color:var(--green)}.push{margin-left:auto}button,input,select{font:inherit;color:inherit;border:1px solid #363d47;border-radius:9px;padding:0 15px;height:42px;background:#1a1f26;min-width:0}button,select,label,input[type=checkbox]{cursor:pointer}button{font-weight:600;justify-content:center;gap:9px;font-size:14px}button:hover:enabled{filter:brightness(1.16)}button:disabled{opacity:.46;cursor:default}.primary,.danger{background:var(--green);color:#142009;border:0}.danger{background:#ff858b;color:#33090b}input:focus,select:focus{outline:2px solid var(--green)}input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--green)}
+h1{font-size:clamp(29px,4vw,40px);letter-spacing:-1.6px;line-height:1.2;margin:0}p{color:var(--soft);margin:9px 0 0}.intro{margin:48px 0 28px}.tag,small{font-size:12px;border:1px solid #38404a;border-radius:20px;padding:3px 10px;color:#b9c3cf;white-space:nowrap}.tag{color:var(--green);border-color:#425338;background:#20291d;font-weight:600}.tools{margin-bottom:18px;flex-wrap:wrap}.search{position:relative;flex:1;min-width:200px}.search svg{position:absolute;left:15px;color:var(--soft)}#q{width:100%;padding-left:43px;background:#14181e}.box{border:1px solid var(--line);border-radius:15px;background:#14181e;overflow:hidden}.grid{display:grid;align-items:center;grid-template-columns:20px minmax(0,1fr) 17% 15% 16%;gap:16px;padding:19px 24px;border-bottom:1px solid var(--line);color:#bbc4ce;font-size:14px}.grid:hover{background:#1b2027}.grid.chosen{background:#20291f}.head,.head:hover{background:#1b2027;font-size:13px;font-weight:600;padding-block:14px}.name{color:#f3f5f8;font-size:16px;font-weight:600;overflow-wrap:anywhere}.name svg{color:#939fae}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.foot{padding:16px 22px;background:#191e25;position:sticky;bottom:10px;border:1px solid #363e49;border-radius:13px;margin:15px 0 38px;box-shadow:0 8px 26px #0005}.plain{background:none;border:none;color:var(--soft);padding:4px}.num{color:var(--green)}dialog{width:min(470px,94%);background:#181d24;color:inherit;border:1px solid #383f48;border-radius:18px;padding:26px}dialog::backdrop{background:#040608c9;backdrop-filter:blur(4px)}h2{margin:0;letter-spacing:-.6px}a{color:var(--green)}dialog input{width:100%;margin:12px 0 20px}ul{max-height:30vh;overflow:auto;overflow-wrap:anywhere;padding-left:22px}.error{color:#ffa3a7;margin-bottom:12px}.empty{text-align:center;padding:35px;color:var(--soft)}[hidden]{display:none!important}
+@media(max-width:720px){.grid{grid-template-columns:18px minmax(0,1fr) auto;padding:15px 12px;gap:10px}.grid>:nth-child(n+4),header .tag{display:none}.foot{flex-wrap:wrap;padding:12px;gap:6px}.foot .danger{width:100%}.search{flex-basis:100%}.tools select{flex:1;font-size:13px;padding:0 6px}.intro{margin:28px 0 20px}button{padding:0 10px}header{gap:6px}b.brand{font-size:18px}.name{font-size:14px;gap:6px}}
+header{height:auto;min-height:78px;flex-wrap:wrap;padding:12px 0}.tools select{appearance:none;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,#929aa6 50%),linear-gradient(135deg,#929aa6 50%,transparent 50%);background-position:calc(100% - 15px) 18px,calc(100% - 10px) 18px;background-size:5px 5px;background-repeat:no-repeat}
+.foot{flex-wrap:wrap}.name{flex-wrap:wrap}.grid{padding-block:15px}.meta{font-size:13px;font-weight:400;color:var(--soft)}.light{background:#f5f7fa;color:#19232f;--soft:#46546a;--line:#d7dee5;--green:#367413;color-scheme:light}
+.light :is(nav,.box,.foot,.grid,dialog,input,select,button:not(.primary,.danger),#q){background-color:white;color:#1b2737;border-color:var(--line)}.light :is(.name,small){color:#1b2737}.light .chosen{background:#e5f6df}.light .head{background:#edf1f6}.light .primary{color:white}.light .error{color:#a11}.light .tag{background:#effae6}
+@media(max-width:720px){.foot{position:static}.foot button{flex:auto}.foot strong{width:100%}header .push{display:none}.brand{margin-right:auto}.intro{margin-top:20px}.tools{gap:7px}.tools select{max-width:100%;flex:auto}}
+</style>
+<nav><header><svg class="logo" viewBox="0 0 32 32"><path fill="currentColor" d="M2 9 16 2 30 9 16 16Z"/><path stroke-width="3" d="M2 16 16 23 30 16M2 23 16 30 30 23"/></svg><b class="brand">RepoSweep</b><span class="push"></span><button id="theme" aria-label="Theme">☀</button><button id="locale">EN</button><span id="account" class="tag">Modo de prueba</span><button class="primary" id="login">Conectar GitHub</button></header></nav>
+<main>
+<div class="intro"><h1><span id="title">Mis repositorios</span> <span class="num" id="total"></span></h1><p id="subtitle"></p></div>
+<div class="tools"><label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg><input id="q" type="search" placeholder="Buscar repositorios…" aria-label="Buscar repositorios"></label>
+<select id="filter" aria-label="Visibilidad"><option>Todos</option><option>Públicos</option><option>Privados</option></select>
+<select id="sort" aria-label="Orden"><option>Más recientes</option><option>Más antiguos</option><option>Nombre A–Z</option></select>
+<button id="refresh"  title="Actualizar lista" aria-label="Actualizar lista"><svg viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-15-3M4 13a8 8 0 0 0 15 3"/></svg></button></div>
+<div class="tools"><select id="lang"></select><select id="age"></select><select id="stars"></select><select id="kind"></select><button id="resetFilters" class="plain"></button></div><div id="status"  role="status" class="error"></div>
+<section class="box"><div class="grid head"><input type="checkbox" id="all" aria-label="Seleccionar todos los resultados"><label for="all" id="results"></label><span>Visibilidad</span><span>Lenguaje</span><span>Actualizado</span></div><div id="list"></div></section>
+<div class="foot"><strong id="count" aria-live="polite"></strong><button class="plain" id="clear">Limpiar selección</button><button class="push" id="export"></button><button id="archive"></button><button class="danger"  id="review"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span id="action"></span></button></div>
+</main>
+
+<dialog id="confirm"><h2 id="heading"></h2><p id="warning"></p><ul id="names"></ul><label for="phrase" id="instruction"></label><input id="phrase" autocomplete="off"><div class="row"><button id="back" class="push"></button><button class="danger" id="remove" disabled></button></div></dialog>
+<dialog id="report"><h2 id="summary"></h2><ul id="details"></ul><button id="done" class="push"></button></dialog>
+<dialog id="connect"><h2>GitHub</h2><p id="guide"></p><p><a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=RepoSweep&expires_in=1&administration=write" id="create"></a></p><input type="password" id="key" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub token"><div id="authError" class="error" role="alert"></div><div class="row"><button id="cancel" class="push"></button><button class="primary" id="submit"></button></div></dialog><script>
+'use strict';
+const hosted=false,$=id=>document.getElementById(id),selected=new Set();
+let repos=[],visible=[],token='',user=null,batch=[],busy=false,archive=false;
+const en=location.hash==='#en'||(location.hash!=='#es'&&!navigator.language.startsWith('es')),t=(es,eng)=>en?eng:es;
+document.documentElement.lang=en?'en':'es';document.title='RepoSweep · '+t('Mis repositorios','My repositories');
+const colors={TypeScript:'#438ee6',JavaScript:'#f1e05a',Python:'#509cd7',HTML:'#f16c45',CSS:'#ab88ee',Vue:'#41b883',Rust:'#dea584'};
+const tx=(id,a,b)=>$(id).textContent=t(a,b);
+tx('title','Mis repositorios','My repositories');tx('clear','Limpiar selección','Clear selection');tx('resetFilters','Restablecer','Reset');tx('done','Cerrar','Close');tx('back','Cancelar','Cancel');tx('locale','EN','ES');tx('export','Exportar JSON','Export JSON');tx('archive','Archivar','Archive');
+$('q').placeholder=t('Buscar repositorios…','Search repositories…');$('q').setAttribute('aria-label',$('q').placeholder);
+$('all').setAttribute('aria-label',t('Seleccionar resultados','Select all results'));
+$('refresh').setAttribute('aria-label',$('refresh').title=t('Actualizar lista','Refresh list'));
+$('locale').onclick=()=>{location.hash=en?'es':'en';location.reload()};
+$('locale').title=t('Cambiar idioma y cerrar sesión','Switch language and sign out');
+$('theme').onclick=()=>{$('theme').textContent=document.body.classList.toggle('light')?'☾':'☀'};
+if(en)document.querySelectorAll('.head span').forEach((el,i)=>el.textContent=['Visibility','Language','Updated'][i]);
+function options(id,values){$(id).replaceChildren(...values.map(x=>new Option(x,x)));$(id).setAttribute('aria-label',values[0]);$(id).onchange=render}
+options('filter',t(['Visibilidad','Públicos','Privados'],['Visibility','Public','Private']));
+options('sort',t(['Más recientes','Más antiguos','Nombre A–Z'],['Newest','Oldest','Name A–Z']));
+options('age',t(['Actualización','Más de 30 días','Más de 1 año'],['Last update','Over 30 days','Over 1 year']));
+options('stars',t(['Estrellas','Sin estrellas','Con estrellas'],['Stars','No stars','Starred']));
+options('kind',t(['Tipo','Forks','Originales','Archivados','Activos'],['Type','Forks','Originals','Archived','Active']));
+function demo(){
+ token='';user=null;
+ repos=['portfolio-web','api-tareas','pruebas-react','landing-cafe','bot-discord','notas-vue','dotfiles','curso-css'].map((name,i)=>({name,id:i,full_name:'demo/'+name,private:[1,4,6].includes(i),language:Object.keys(colors)[[0,2,1,3,1,5,7,4][i]],updated_at:new Date(Date.now()-86400000*[1,3,7,11,45,158,392,555][i]).toISOString(),fork:[2,5].includes(i),stargazers_count:[14,8,0,2,0,1,0,0][i],archived:i===7}));
+ reset()
+}
+function filters(){for(const id of ['filter','age','stars','kind','lang','sort'])$(id).selectedIndex=0;$('q').value='';render()}
+function reset(){
+ selected.clear();$('status').textContent='';options('lang',[t('Lenguaje','Language'),...new Set(repos.map(r=>r.language).filter(Boolean).sort())]);
+ $('account').textContent=user?'@'+user.login:'Demo';
+ $('login').textContent=hosted?t('Código en GitHub','View on GitHub'):user?t('Desconectar','Disconnect'):t('Conectar GitHub','Connect GitHub');
+ $('subtitle').textContent=user?'@'+user.login+t(' · Repositorios personales visibles con este token.',' · Personal repositories visible with this token.'):t('Prueba el archivado y el borrado con datos ficticios. Actualiza la lista para restaurarlos.','Try archiving and deleting sample repositories. Refresh the list to restore them.');
+ if(hosted)$('subtitle').append(' ',Object.assign(document.createElement('a'),{href:'https://github.com/angelzer0/RepoSweep/archive/refs/heads/main.zip',textContent:t('Descargar app local','Download local app')}));
+ filters()
+}
+function render(){
+ const [f,s,a,k,z]=['filter','sort','age','kind','stars'].map(id=>$(id).selectedIndex);
+ visible=repos.filter(r=>(!f||r.private===(f===2))&&r.name.toLowerCase().includes($('q').value.trim().toLowerCase())&&(!$('lang').selectedIndex||r.language===$('lang').value)&&(!a||Date.now()-Date.parse(r.updated_at)>[0,30,365][a]*86400000)&&[true,r.fork,!r.fork,r.archived,!r.archived][k]&&(!z||!!r.stargazers_count===(z===2))).sort((a,b)=>s===2?a.name.localeCompare(b.name):(s?-1:1)*b.updated_at.localeCompare(a.updated_at));
+ $('total').textContent=repos.length;$('results').textContent=t('Repositorio','Repository')+' ('+visible.length+')';
+ $('list').replaceChildren();
+ if(!visible.length)$('list').innerHTML='<div class="empty">'+t('Sin resultados','No results')+'</div>';
+ for(const r of visible){
+ const el=document.createElement('label');el.className='grid';
+ el.innerHTML='<input type="checkbox"><span class="name"><svg viewBox="0 0 24 24"><path d="M5 19V5q0-2 2-2h12v18h-4M5 19q0-2 2-2h12M5 19q0 2 2 2M9 19v4l2-1 2 1v-4M9 7h6"/></svg></span><span><small></small></span><span><i class="dot"></i></span><span></span>';
+ const [cb,n,v,l,d]=el.children;n.append(r.name,Object.assign(document.createElement('span'),{className:'meta',textContent:'☆ '+r.stargazers_count+(r.fork?' · Fork':'')+(r.archived?t(' · Archivado',' · Archived'):'')}));v.firstChild.textContent=r.private?t('Privado','Private'):t('Público','Public');l.firstChild.style.background=colors[r.language]||'#87929e';l.append(r.language||'—');d.textContent=new Date(r.updated_at).toLocaleDateString(en?'en-US':'es-ES',{day:'numeric',month:'short',year:'numeric'});
+ cb.checked=selected.has(r.id);el.classList.toggle('chosen',cb.checked);cb.onchange=()=>{choose(r,cb.checked);el.classList.toggle('chosen',cb.checked);counts()};$('list').append(el)
+ } counts()
+}
+function choose(r,on){if(on)selected.add(r.id);else selected.delete(r.id)}
+function counts(){
+ const n=selected.size,k=visible.filter(r=>selected.has(r.id)).length;
+ $('all').checked=k>0&&k===visible.length;$('all').indeterminate=k>0&&k<visible.length;$('all').disabled=!visible.length;
+ $('count').textContent=n+t(' en selección',' selected')+(n>k?' · '+(n-k)+t(' fuera del filtro',' hidden'):'');
+ for(const id of ['clear','export','archive','review'])$(id).disabled=!n||busy;
+ $('action').textContent=t('Eliminar','Delete')+' ('+n+')'
+}
+$('resetFilters').onclick=filters;$('q').oninput=render;
+$('all').onchange=()=>{visible.forEach(r=>choose(r,$('all').checked));render()};
+$('clear').onclick=()=>{selected.clear();render()};
+const picked=()=>repos.filter(r=>selected.has(r.id));
+$('export').onclick=()=>{
+ const link=document.createElement('a');link.download='reposweep-inventory.json';
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(picked().map(({full_name,id,updated_at,archived,private:priv})=>({full_name,id,updated_at,archived,private:priv})),null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+};
+$('export').title=t('Inventario sin código','Inventory only, excludes code');
+async function api(path,key,method='GET'){
+ let res;
+ try{res=await fetch('https://api.github.com'+path,{method,...(method==='PATCH'?{body:JSON.stringify({archived:true})}:{}),headers:{Authorization:'Bearer '+key,Accept:'application/vnd.github+json'},credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(25000)})}
+ catch{throw Error(t('Actualiza antes de reintentar','Refresh before retrying'))}
+ if(method==='DELETE'){if(res.status===204)return;throw Error('GitHub HTTP '+res.status)}
+ if(res.status!==200)throw Error(en?'GitHub HTTP '+res.status+' · Check token and permissions':({401:'Token inválido o caducado.',403:'Revisa los permisos del token y los límites de GitHub.',404:'Repositorio inaccesible, eliminado o sin permisos.',429:'Límite de GitHub alcanzado.'})[res.status]||'Respuesta inesperada de GitHub ('+res.status+').');
+ return res.json()
+}
+async function load(key){
+ const me=await api('/user',key),map=new Map();
+ for(let page=1;;page++){
+ const part=await api('/user/repos?affiliation=owner&visibility=all&sort=full_name&per_page=100&page='+page,key);
+ for(const r of part)if(r.owner.id===me.id&&r.full_name===me.login+'/'+r.name)map.set(r.id,r);
+ if(part.length<100)break
+ }
+ user=me;token=key;repos=[...map.values()];reset()
+}
+$('login').onclick=()=>{if(user)return demo();$('authError').textContent='';$('connect').showModal()};
+$('cancel').onclick=()=>$('connect').close();
+$('connect').onclose=()=>{$('key').value=''};
+$('connect').oncancel=e=>{if(busy)e.preventDefault()};
+async function sync(connecting){
+ if(busy)return;
+ const key=connecting?$('key').value.trim():token, msg=$(connecting?'authError':'status');
+ if(!key.startsWith('github_pat_')){msg.textContent=t('Usa un token de acceso específico.','Use a fine-grained token.');return}
+ $('key').value='';busy=true;counts();
+ const controls=['submit','cancel','login','refresh','key'];controls.forEach(id=>$(id).disabled=true);msg.textContent=t('Cargando…','Loading…');
+ try{await load(key);if(connecting)$('connect').close()}catch(e){msg.textContent=e.message}
+ finally{busy=false;controls.forEach(id=>$(id).disabled=false);counts()}
+}
+$('submit').onclick=()=>sync(true);$('refresh').onclick=()=>user?sync(false):demo();
+$('key').onkeydown=e=>{if(e.key==='Enter')sync(true)};
+
+async function change(r,archive){
+ if(!user)return;
+ if(!token||r.owner.id!==user.id||!/^[-.a-zA-Z0-9_]+$/.test(r.name)||['.','..'].includes(r.name))throw Error('Invalid owner or name');
+ const path='/repos/'+encodeURIComponent(user.login)+'/'+encodeURIComponent(r.name);
+ const fresh=await api(path,token);
+ if(fresh.id!==r.id||fresh.owner.id!==user.id||fresh.full_name!==r.full_name)throw Error(t('Ha cambiado. Actualiza la lista.','Repository changed. Refresh first.'));
+ const result=await api(path,token,archive?'PATCH':'DELETE');
+ if(archive&&(!result.archived||result.id!==r.id))throw Error('Check GitHub');
+}
+$('guide').textContent=t('Elige tu cuenta y Only select repositories. Revisa Administration (Read and write) y la caducidad de un día. Pega el token aquí. Se envía solo a GitHub y permanece en memoria hasta desconectar.','Choose your personal account and Only select repositories. Check Administration (Read and write) and one-day expiration. Paste the token here. It goes only to GitHub and stays in memory until disconnect.');
+$('create').textContent=t('Crear token en GitHub','Create token on GitHub');
+$('submit').textContent=t('Conectar','Connect');$('cancel').textContent=t('Cancelar','Cancel');
+window.addEventListener('pagehide',()=>{token='';$('key').value='';if(user)demo()});
+
+function line(id,value){const li=document.createElement('li');li.textContent=value;$(id).append(li)}
+const verb=()=>archive?t('Archivar','Archive'):t('Eliminar','Delete'),required=()=>verb().toUpperCase()+' '+batch.length;
+function review(mode){
+ if(busy)return;archive=mode;batch=picked();if(!batch.length)return;
+ $('heading').textContent=(user?'':'Demo · ')+verb()+' ('+batch.length+')';
+ $('warning').textContent=!user?t('Solo se modificarán ejemplos.','Only sample data will change.'):archive?t('Los repositorios pasarán a modo de solo lectura.','Repositories will become read-only.'):t('Se eliminarán de GitHub. Podrías perderlos para siempre. El JSON solo contiene el inventario.','These will be deleted from GitHub. Recovery may be impossible. JSON is only an inventory.');
+ $('names').replaceChildren();batch.forEach(r=>line('names',r.full_name));
+ $('instruction').textContent=t('Escribe ','Type ')+required();$('phrase').value='';$('remove').disabled=true;$('remove').textContent=verb();$('confirm').showModal()
+}
+$('review').onclick=()=>review(false);$('archive').onclick=()=>review(true);
+$('phrase').oninput=()=>{$('remove').disabled=$('phrase').value!==required()};
+$('back').onclick=()=>$('confirm').close();$('done').onclick=()=>$('report').close();
+$('report').oncancel=e=>{if(busy)e.preventDefault()};
+$('remove').onclick=async()=>{
+ if(busy||!$('confirm').open||!batch.length||$('phrase').value!==required())return;
+ busy=true;$('confirm').close();$('details').replaceChildren();$('done').disabled=true;$('report').showModal();
+ let ok=0;
+ for(const [i,r] of batch.entries()){
+ $('summary').textContent=verb()+' · '+(i+1)+' / '+batch.length;
+ try{if(!archive||!r.archived)await change(r,archive);if(archive)r.archived=true;else repos=repos.filter(x=>x.id!==r.id);selected.delete(r.id);ok++;line('details',r.full_name+' · OK')}
+ catch(e){line('details',r.full_name+' · '+e.message);line('details',t('Lote detenido. Actualiza antes de continuar.','Batch stopped. Refresh before continuing.'));break}
+ if(user&&i+1<batch.length)await new Promise(resolve=>setTimeout(resolve,1100))
+ }
+ $('summary').textContent=(user?'':'Demo · ')+verb()+' · '+ok+' / '+batch.length;busy=false;batch=[];$('done').disabled=false;render()
+};
+demo();
+</script></html>
